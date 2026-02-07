@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+  }
+
+  /* Question card */
+  .card {
+    background: white;
+    padding: 35px 45px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    z-index: 2;
+  }
+
+  h1 {
+    color: #ff4d6d;
+  }
+
+  button {
+    padding: 12px 25px;
+    margin: 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    background: #ccc;
+    position: absolute;
+  }
+
+  /* Destination page */
+  .destination {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/1/1f/Dashashwamedh_Ghat_Ganga_Aarti.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .overlay h2 {
+    font-size: 38px;
+    margin-bottom: 10px;
+  }
+
+  .overlay p {
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255, 105, 135, 0.85);
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-100vh) scale(1.6);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Question -->
+<div class="card" id="question">
+  <h1>Will you be my Valentine? 💖</h1>
+  <button id="yes" onclick="goBanaras()">Yes 😍</button>
+  <button id="no" onmouseover="moveNo()">No 🙃</button>
+</div>
+
+<!-- Destination -->
+<div class="destination" id="banaras">
+  <div class="overlay">
+    <h2>Destination: Banaras 🪔❤️</h2>
+    <p>
+      Under the glow of the Ganga Aarti,<br>
+      where prayers rise and time slows down,<br>
+      I want every moment with you.
+    </p>
+    <p><i>You + Me → Next Trip ✨</i></p>
+  </div>
+</div>
+
+<script>
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function goBanaras() {
+  document.getElementById("question").style.display = "none";
+  document.getElementById("banaras").style.display = "block";
+  startHearts();
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
